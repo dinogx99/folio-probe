@@ -1,18 +1,33 @@
-# Folio Probe
+# <img src="assets/readme/icon.svg" width="36" alt="Folio Probe icon"> Folio Probe
 
-Spot-check printed page numbers against physical page positions in a PDF.
+Check whether printed page labels agree with their positions in a PDF. Folio Probe samples the document without editing it.
 
-## Quick start
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero.svg">
+  <img src="assets/readme/hero.gif" width="100%" alt="The third PDF page is marked for review because it reads Page 9.">
+</picture>
 
-Use Python 3.11+ in a fresh virtual environment. Run these commands from the project directory.
+## A three-page spot check
+
+| Physical page | Printed label | Expected result |
+| --- | --- | --- |
+| 1 | Page 1 of 3 | Match |
+| 2 | 2 sur 3 | Match |
+| 3 | Page 9 | Review |
+
+## Inspect a booklet
+
+Use a Python 3.11+ virtual environment. From the repository folder, run
 
 ~~~sh
 python -m pip install -r requirements.txt
 python main.py booklet.pdf
 ~~~
 
-Try a three-page document with **Page 1 of 3**, **2 sur 3** and **Page 9** on the last line of each respective page. The first two match. The third is flagged for review.
+The terminal prints the sampled page number and a location, or `no matching label`. Start with those flagged pages.
 
-The sampler checks the first, middle and final pages plus a few more in longer documents. It checks the outer three lines of extracted text and recognizes standalone labels, simple numbers and page totals.
+**How sampling works** · The first, middle and final pages are checked, plus additional pages in longer files. The first and last three extracted lines are searched for standalone labels, bare numbers and page totals.
 
-Results are hints. PDF reading order can differ from page layout, and short pages can overlap both search areas. Scans, Roman numerals and numbering that starts after a cover need manual review. Files are opened for reading only.
+**When to check manually** · Short pages can overlap both search areas. Reading order may differ from layout. Scans, Roman numerals and numbering that begins after a cover need a visual check.
+
+[Static banner](assets/readme/hero.svg)
